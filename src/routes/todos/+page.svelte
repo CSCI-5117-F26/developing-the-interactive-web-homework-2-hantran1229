@@ -10,7 +10,7 @@
 <main>
     <h1>My To-Do List</h1>
     <form method="POST" action="?/create">
-        <input type="text" name="text" bind:value={newTodo} placeholder="What do you need to do?" maxlength="500" required />
+        <input class="user-input" type="text" name="text" bind:value={newTodo} placeholder="Type your todo here..." maxlength="500" required />
         <button type="submit">Add Task</button>
     </form>
 
@@ -34,13 +34,13 @@
                         }}
                     />
                 </form>
-
                 <a href={`/todo/${todo.id}`}>
                     {todo.text}
                 </a>
             </div>
         {/each}
     {/if}
+    <a href="/done">View Completed Tasks</a>
     <!-- add category here -->
 </main>
 

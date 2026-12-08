@@ -42,25 +42,18 @@
         </div>
       {:else}
       <h1>Login</h1>
-      <form onsubmit={(event) => { event.preventDefault(); login(); }}>
-        <input bind:value={email} placeholder="Email" type="email" required>
-        <input bind:value={password} placeholder="Password" type="password" required>
+        <form onsubmit={(event) => { event.preventDefault(); login(); }}>
+          <input class="user-input" bind:value={email} placeholder="Email" type="email" required>
+          <input class="user-input" bind:value={password} placeholder="Password" type="password" required>
 
-        {#if errMsg}
-            <p>{errMsg}</p>
-        {/if}
+          {#if errMsg}
+              <p>{errMsg}</p>
+          {/if}
 
-        <button type="submit">Log in</button>
-      </form>
+          <button type="submit">Log in</button>
+        </form>
 
-      <p>No account?</p>
+        <p>No account?</p>
       <a href="/account/signup">Sign up</a>
-        <!-- <button
-          onclick={async () => {
-            await authClient.signUp.email({name, password:pass} )
-          }}
-        >
-          Sign Up
-        </button> -->
       {/if}
     </div>

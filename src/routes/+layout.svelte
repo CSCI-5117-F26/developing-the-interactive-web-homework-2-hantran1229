@@ -64,7 +64,33 @@
     }
 
     :global(a:not(header a)) {
-    color: #568259;
-    font-weight: bold;
+        color: #568259;
+        font-weight: bold;
+    }
+
+    :global(button) {
+        padding: 0.5rem 1rem;
+        margin-right: 0.5rem;
+        cursor: pointer;
+        background-color: #ccfccb;
+        color: #464e47;
+        border-radius: 7px;
+        /* border: none; */
+    }
+    :global(button:hover) {
+        background-color: #96E6B3;
+    }
+
+    :global(.user-input) {
+        border: none;
+        border-bottom: 2px solid #568259;
+        outline: none;
+        background: transparent;
+        padding: 0.5rem;
+        font-size: 1rem;
+        width: 250px;
+    }
+    :global(.user-input:focus) {
+        border-bottom: 2px solid #285c38;
     }
 </style>

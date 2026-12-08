@@ -16,10 +16,11 @@
         {#each data.todos as todo}
             <div class="todo-item">
                 <input type="checkbox" checked disabled aria-label="Completed task" />
-                <a href={`/todo/${todo.id}`}> {todo.text} </a>
+                <a class="todo-description" href={`/todo/${todo.id}`}> {todo.text} </a>
             </div>
         {/each}
     {/if}
+    <a href="/todos">View Current Tasks</a>
 </main>
 
 <style>
@@ -29,4 +30,12 @@
         gap: 0.5rem;
         margin-bottom: 0.5rem;
     }
+    .todo-description {
+        display: block;
+        max-width: 200px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
 </style>
