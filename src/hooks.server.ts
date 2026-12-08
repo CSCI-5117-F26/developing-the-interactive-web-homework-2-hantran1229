@@ -4,16 +4,13 @@ import { building } from "$app/env";
 
 // called everytime the server receives a request
 export async function handle({ event, resolve }) {
-
     const session = await auth.api.getSession({
     headers: event.request.headers,
   });
 
   // Make session and user available on server
-  if (session) {
-    event.locals.session = session?.session ?? null;
-    event.locals.user = session?.user ?? null;
-  }
+  event.locals.session = session?.session ?? null;
+  event.locals.user = session?.user ?? null;
 
   return svelteKitHandler({ event, resolve, auth, building });
 }
