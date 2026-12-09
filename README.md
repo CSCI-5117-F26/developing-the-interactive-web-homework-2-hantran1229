@@ -11,7 +11,7 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-<[https://TODO.com](https://developing-the-interactive-web-homework-2-hantran1229.vercel.app/)/>
+<https://developing-the-interactive-web-homework-2-hantran1229.vercel.app/>
 
 ## Challenge Task
 
