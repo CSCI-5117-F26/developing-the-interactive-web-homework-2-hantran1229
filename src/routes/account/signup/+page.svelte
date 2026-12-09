@@ -23,7 +23,6 @@
             errMsg = "Passwords do not match. Please try entering them again.";
             return
         }
-
         const { error } = await authClient.signUp.email(
             { name, email, password }, 
             {
