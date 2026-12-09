@@ -15,7 +15,7 @@
     <form id="save-task" method="POST" action="?/save">
         <label for="category">Category:</label>
         <select id="category" name="categoryId" bind:value={currentCategory}>
-            <option value="">Select a category</option>
+            <option value="">No category</option>
             {#each data.categories as category}
                 <option value={category.id}>{category.name}</option>
             {/each}
@@ -50,7 +50,7 @@
         {/if}
     </div>
     <p>
-        <a href="/todos">← Back to My To-Do List</a>
+        <a class="nav-link" href="/todos">&#11164; Return To To-Do List</a>
     </p>
 </main>
 
@@ -75,5 +75,25 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
+    }
+    #category {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.65rem 0.75rem;
+        margin: 0.5rem 0 1rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: #464e47;
+        background-color: white;
+        border: 1px solid #568259;
+        border-radius: 7px;
+        cursor: pointer;
+        outline: none;
+    }
+
+    #category:focus {
+        border-color: #285c38;
+        box-shadow: 0 0 0 2px rgba(86, 130, 89, 0.2);
     }
 </style>

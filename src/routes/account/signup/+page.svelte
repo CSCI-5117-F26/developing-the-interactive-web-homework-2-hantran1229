@@ -11,16 +11,18 @@
     let confirmPassword = $state("")
     let errMsg = $state("")
 
-    if ($session) {
-        goto(resolve("/todos"));
-    }
+    $effect(() => {
+        if ($session.data) {
+            goto(resolve("/todos"));
+        }
+    });
 
     async function signup(e: SubmitEvent) {
         e.preventDefault();
         errMsg = "";
 
         if (password !== confirmPassword) {
-            errMsg = "Passwords do not match. Please try entering them again.";
+            errMsg = "Passwords do not match. Try again.";
             return
         }
         const { error } = await authClient.signUp.email(
@@ -45,16 +47,16 @@
 </script>
 
 <svelte:head>
-    <title>Create Account For Your ToDo List</title>
+    <title>Create Account</title>
 </svelte:head>
 
 <main>
     <h1>Create Account</h1>
-    <form onsubmit={signup}>
-        <input bind:value={name} placeholder="Name" required/>
-        <input bind:value={email} placeholder="Email" type="email" required/>
-        <input bind:value={password} placeholder="Password" type="password" required/>
-        <input bind:value={confirmPassword} placeholder="Confirm Password" type="password" required/>
+    <form id="signup-form" onsubmit={signup}>
+        <input class="user-input" bind:value={name} placeholder="Name" required/>
+        <input class="user-input" bind:value={email} placeholder="Email" type="email" required/>
+        <input class="user-input" bind:value={password} placeholder="Password" type="password" required/>
+        <input class="user-input" bind:value={confirmPassword} placeholder="Confirm Password" type="password" required/>
         <button type="submit">Sign Up</button>
         {#if errMsg}
             <p>{errMsg}</p>
@@ -63,3 +65,26 @@
 
     <p>Already have an account? <a href="/">Log in</a></p>
 </main>
+
+<style>
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #signup-form {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+    #signup-form p {
+        margin: 0;
+        text-align: center;
+    }
+    #signup-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+</style>

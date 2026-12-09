@@ -4,69 +4,90 @@
 </script>
 
 <svelte:head>
-    <title>Completed Tasks - {data.category.name}</title>
+    <title>{data.userName}'s Completed Tasks - {data.category.name}</title>
 </svelte:head>
 
 <main>
-    <h1>Completed Tasks</h1>
-    <h2>{data.category.name}</h2>
+    <h1>{data.userName}'s Completed Tasks</h1>
 
-    <p>Showing completed tasks in this category.</p>
+    <div class="todo-container">
+        <section class="category-section">
+            <h2>Categories</h2>
 
-    <div class="navigation">
-        <a href="/done">← View Completed Tasks</a>
-        <a href={`/todos/${data.category.id}`}>View Active Tasks →</a>
-    </div>
+            <div class="categories">
+                <a href="/done" class="category-link">All Categories</a>
 
-    <h3>Completed Tasks</h3>
-
-    {#if data.todos.length === 0}
-        <p>You haven't completed any tasks in this category yet.</p>
-    {:else}
-        {#each data.todos as todo}
-            <div class="todo-item">
-                <input
-                    type="checkbox"
-                    checked
-                    disabled
-                    aria-label="Completed task"
-                />
-
-                <a class="todo-text" href={`/todo/${todo.id}`}>
-                    {todo.text}
-                </a>
+                {#each data.categories as category}
+                    <a href={`/done/${category.id}`} class="category-link" aria-current={category.id === data.category.id ? "page" : undefined}>
+                        {category.name}
+                    </a>
+                {/each}
             </div>
-        {/each}
-    {/if}
+        </section>
+
+        <section class="tasks-section">
+            <h2>Completed Tasks in {data.category.name}</h2>
+
+            {#if data.todos.length === 0}
+                <p>You haven't completed any tasks in this category yet.</p>
+            {:else}
+                {#each data.todos as todo}
+                    <div class="todo-item">
+                        <input type="checkbox" checked disabled aria-label="Completed task" />
+                        <a class="todo-text" href={`/todo/${todo.id}`}> {todo.text} </a>
+                    </div>
+                {/each}
+            {/if}
+
+            <a class="nav-link" href={`/todos/${data.category.id}`}> &#11164; Current Tasks In This Category </a>
+        </section>
+    </div>
 </main>
 
 <style>
-    main {
-        max-width: 600px;
-        margin: 2rem auto;
-        padding: 1rem;
+    .todo-container {
+        display: grid;
+        grid-template-columns: 3fr 7fr;
+        gap: 2rem;
+        align-items: start;
     }
 
-    .navigation {
+    .categories {
         display: flex;
-        gap: 1.5rem;
-        margin: 1rem 0 2rem;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 1rem 0;
     }
-
+    .category-link {
+        display: block;
+        padding: 0.5rem 1rem;
+        border: 1px solid #568259;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+    .category-link:hover,
+    .category-link[aria-current="page"] {
+        background-color: #568259;
+        color: white;
+    }
+    .tasks-section {
+        padding: 1.25rem;
+        border: 1px solid #d5e5d7;
+        border-radius: 10px;
+        background-color: white;
+    }
     .todo-item {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
     }
-
+    .todo-item input {
+        flex-shrink: 0;
+        margin: 0;
+    }
     .todo-text {
-        display: block;
-        max-width: 500px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        text-decoration: line-through;
-        opacity: 0.7;
+        color: #888;
+        font-weight: normal;
     }
 </style>

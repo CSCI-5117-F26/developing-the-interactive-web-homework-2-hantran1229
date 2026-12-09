@@ -24,7 +24,7 @@
         {#if $session.data}
             <a href="/todos">My Todos</a>
             <a href="/done">Completed Tasks</a>
-			<a href="/" onclick={logout}>Sign Out</a>
+			<a href="/" id="signout" onclick={logout}>Sign Out</a>
         {/if}
     </nav>
 </header>
@@ -40,7 +40,9 @@
         padding: 1rem 2rem;
         background-color: #568259;
     }
-
+    nav #signout {
+        margin-left: auto;
+    }
     nav {
         display: flex;
         gap: 1.5rem;
@@ -92,5 +94,27 @@
     }
     :global(.user-input:focus) {
         border-bottom: 2px solid #285c38;
+    }
+    :global(a) {
+        text-decoration: none;
+    }
+    :global(a:hover) {
+        text-decoration: underline;
+    }
+    :global(.nav-link) {
+        color: #568259;
+        font-weight: bold;
+        text-decoration: underline;
+    }
+    :global(.nav-link:hover) {
+        text-decoration: none;
+    }
+    :global(main) {
+        margin-left: 1rem;
+        margin-right: 1rem;
+        padding: 1rem;
+    }
+    :global(.todo-text) {
+        margin-bottom: 0.4rem;
     }
 </style>

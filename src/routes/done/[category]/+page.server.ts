@@ -29,6 +29,7 @@ export async function load({ locals, params }) {
         .toArray();
 
     return {
+        userName: locals.user.name,
         category: {
             id: category._id.toString(),
             name: category.name

@@ -4,11 +4,11 @@
 </script>
 
 <svelte:head>
-    <title>My To-Do List</title>
+    <title>{data.userName}'s To-Do List</title>
 </svelte:head>
 
 <main>
-    <h1>My To-Do List</h1>
+    <h1>{data.userName}'s To-Do List</h1>
     <div class="todo-container">
         <section class="category-section">
             <h2>Categories</h2>
@@ -25,12 +25,13 @@
                 <p>No categories yet. Create a category to organize your tasks.</p>
             {:else}
                 <div class="categories">
+                    <div class="category-item">
+                        <a href="/todos" class="category-link">All Categories</a>
+                        <div class="delete-placeholder"></div>
+                    </div>
                     {#each data.categories as category}
-                        <!-- <a href={`/todos/${category.id}`}>
-                            {category.name}
-                        </a> -->
                         <div class="category-item">
-                            <a href={`/todos/${category.id}`}>
+                            <a href={`/todos/${category.id}`} class="category-link">
                                 {category.name}
                             </a>
 
@@ -51,7 +52,7 @@
         <section class="tasks-section">
             <h2>Current Tasks</h2>
             <form method="POST" action="?/create">
-                <input class="user-input" type="text" name="text" bind:value={newTodo} placeholder="Type your todo here..." maxlength="500" required />
+                <input class="user-input" type="text" name="text" bind:value={newTodo} placeholder="Enter your todo here..." maxlength="500" required />
                 <button type="submit">Add Task</button>
             </form>
 
@@ -73,13 +74,13 @@
                                 }}
                             />
                         </form>
-                        <a href={`/todo/${todo.id}`}>
+                        <a class="todo-text" href={`/todo/${todo.id}`}>
                             {todo.text}
                         </a>
                     </div>
                 {/each}
             {/if}
-            <a href="/done">View Completed Tasks</a>
+            <a class="nav-link" href="/done">View Completed Tasks &#11166;</a>
         </section>
     </div>
 </main>
@@ -96,17 +97,18 @@
     }
     .categories {
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         gap: 0.75rem;
-        margin: 1rem 0 2rem;
+        margin: 1rem 0;
     }
-    .categories a {
+    .category-link {
         padding: 0.5rem 1rem;
         border: 1px solid #568259;
         border-radius: 8px;
         text-decoration: none;
+        width: 100%;
     }
-    .categories a:hover {
+    .category-link:hover {
         background-color: #568259;
         color: white;
     }
@@ -132,5 +134,8 @@
         border: 1px solid #d5e5d7;
         border-radius: 10px;
         background-color: white;
+    }
+    .tasks-section > form {
+        margin-bottom: 1.3rem;
     }
 </style>

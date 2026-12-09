@@ -5,102 +5,121 @@
 </script>
 
 <svelte:head>
-    <title>My To-Do List - {data.category.name}</title>
+    <title>{data.userName}'s To-Do List - {data.category.name}</title>
 </svelte:head>
 
 <main>
-    <h1>My To-Do List</h1>
-    <h2>{data.category.name}</h2>
-    <p>Showing active tasks in this category.</p>
+    <h1>{data.userName}'s To-Do List</h1>
 
-    <div class="navigation">
-        <a href="/todos">← All Tasks</a>
-        <a href={`/done/${data.category.id}`}>View Completed Tasks →</a>
-    </div>
+    <div class="todo-container">
+        <section class="category-section">
+            <h2>Categories</h2>
 
-    <form method="POST" action="?/create">
-        <input class="todo-input" type="text" name="text" bind:value={newTodo} placeholder="Type your todo here..." maxlength="500" required/>
-        <button type="submit">Add Task</button>
-    </form>
+            <div class="categories">
+                <a href="/todos" class="category-link">All Categories</a>
 
-    {#if form?.message}
-        <p>{form.message}</p>
-    {/if}
-
-    <h3>Current Tasks</h3>
-
-    {#if data.todos.length === 0}
-        <p>There are no current tasks in this category. Hooray!</p>
-    {:else}
-        {#each data.todos as todo}
-            <div class="todo-item">
-                <form method="POST" action="?/complete">
-                    <input
-                        type="hidden"
-                        name="todoId"
-                        value={todo.id}
-                    />
-
-                    <input type="checkbox" aria-label={`Mark ${todo.text} as done`}
-                        onchange={(event) => {
-                            if (event.currentTarget.checked) {
-                                event.currentTarget.form?.requestSubmit();
-                            }
-                        }}
-                    />
-                </form>
-
-                <a class="todo-text" href={`/todo/${todo.id}`}>
-                    {todo.text}
-                </a>
+                {#each data.categories as category}
+                    <a
+                        href={`/todos/${category.id}`}
+                        class="category-link"
+                        aria-current={category.id === data.category.id ? "page" : undefined}
+                    >
+                        {category.name}
+                    </a>
+                {/each}
             </div>
-        {/each}
-    {/if}
+        </section>
+
+        <section class="tasks-section">
+            <h2>Current Tasks in {data.category.name}</h2>
+
+            <form method="POST" action="?/create">
+                <input class="user-input" type="text"  name="text" bind:value={newTodo} placeholder="Enter your todo here..." maxlength="500" required/>
+                <button type="submit">Add Task</button>
+            </form>
+
+            {#if form?.message}
+                <p>{form.message}</p>
+            {/if}
+
+            {#if data.todos.length === 0}
+                <p>There are no current tasks in this category. Hooray!</p>
+            {:else}
+                {#each data.todos as todo}
+                    <div class="todo-item">
+                        <form method="POST" action="?/complete">
+                            <input type="hidden" name="todoId" value={todo.id} />
+                            <input type="checkbox" aria-label={`Mark ${todo.text} as done`}
+                                onchange={(event) => {
+                                    if (event.currentTarget.checked) {
+                                        event.currentTarget.form?.requestSubmit();
+                                    }
+                                }}
+                            />
+                        </form>
+
+                        <a class="todo-text" href={`/todo/${todo.id}`}>
+                            {todo.text}
+                        </a>
+                    </div>
+                {/each}
+            {/if}
+
+            <a class="nav-link" href={`/done/${data.category.id}`}>
+                View Completed Tasks In This Category &#11166;
+            </a>
+        </section>
+    </div>
 </main>
 
 <style>
-    main {
-        max-width: 600px;
-        margin: 2rem auto;
-        padding: 1rem;
+    .todo-container {
+        display: grid;
+        grid-template-columns: 3fr 7fr;
+        gap: 2rem;
+        align-items: start;
     }
 
-    .navigation {
+    .categories {
         display: flex;
-        gap: 1.5rem;
-        margin: 1rem 0 2rem;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 1rem 0;
     }
 
-    .todo-input {
-        border: none;
-        border-bottom: 2px solid #568259;
-        outline: none;
-        background: transparent;
-        padding: 0.5rem;
-        font-size: 1rem;
-        width: 300px;
+    .category-link {
+        display: block;
+        padding: 0.5rem 1rem;
+        border: 1px solid #568259;
+        border-radius: 8px;
+        text-decoration: none;
     }
 
-    .todo-input:focus {
-        border-bottom-color: #285c38;
+    .category-link:hover,
+    .category-link[aria-current="page"] {
+        background-color: #568259;
+        color: white;
+    }
+
+    .tasks-section {
+        padding: 1.25rem;
+        border: 1px solid #d5e5d7;
+        border-radius: 10px;
+        background-color: white;
+    }
+
+    .tasks-section > form {
+        margin-bottom: 1.3rem;
     }
 
     .todo-item {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
     }
 
     .todo-item form {
         margin: 0;
-    }
-
-    .todo-text {
-        display: block;
-        max-width: 500px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 </style>

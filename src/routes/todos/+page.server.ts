@@ -13,12 +13,13 @@ export async function load({ locals }) {
         .sort({ createdAt: -1 })
         .toArray();
     
-        const categories = await db.collection("categories")
+    const categories = await db.collection("categories")
         .find({ userId: locals.user.id })
         .sort({ name: 1 })
         .toArray();
 
     return {
+        userName: locals.user.name,
         categories: categories.map((category) => ({
             id: category._id.toString(),
             name: category.name
