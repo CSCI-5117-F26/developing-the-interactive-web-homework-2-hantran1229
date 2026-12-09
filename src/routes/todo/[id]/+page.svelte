@@ -3,6 +3,7 @@
     let { data, form } = $props();
 
     let text = $state(data.todo.text);
+    let currentCategory = $state(data.todo.categoryId);
 </script>
 
 <svelte:head>
@@ -12,6 +13,19 @@
 <main>
     <h1>Edit Task</h1>
     <form id="save-task" method="POST" action="?/save">
+        <label for="category">Category:</label>
+        <select id="category" name="categoryId" bind:value={currentCategory}>
+            <option value="">Select a category</option>
+            {#each data.categories as category}
+                <option value={category.id}>{category.name}</option>
+            {/each}
+        </select>
+        {#if currentCategory}
+            <p>Current category: {data.categories.find(category => category.id === currentCategory)?.name}</p>
+        {:else}
+            <p>No category selected</p>
+        {/if}
+
         <label for="text">Task:</label>
         <textarea id="text" name="text" bind:value={text} rows="5" maxlength="500" required></textarea>
 
